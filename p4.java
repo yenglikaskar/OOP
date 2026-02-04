@@ -8,8 +8,8 @@ public class Time {
     }
 
     public void setTime(int hour, int minute, int second) {
-        if (hour < 0  hour > 23 
-            minute < 0  minute > 59 
+        if (hour < 0 || hour > 23 ||
+            minute < 0 || minute > 59 ||
             second < 0 || second > 59) {
             throw new IllegalArgumentException("Invalid time");
         }
@@ -27,7 +27,6 @@ public class Time {
         int h = hour % 12;
         if (h == 0) h = 12;
         String period = (hour < 12) ? "AM" : "PM";
-
         return String.format("%02d:%02d:%02d %s", h, minute, second, period);
     }
 
